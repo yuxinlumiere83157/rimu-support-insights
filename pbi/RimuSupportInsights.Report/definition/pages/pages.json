@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "operations_overview",
+    "sla_performance",
+    "escalation_backlog",
+    "root_cause_by_rule"
+  ],
+  "activePageName": "operations_overview"
+}
