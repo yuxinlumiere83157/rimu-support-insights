@@ -1,0 +1,215 @@
+table _Measures
+	lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870001
+
+	/// Total synthetic support tickets created in the selected context.
+	measure 'Total Tickets' = COUNTROWS('FactTickets')
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870101
+
+	/// Tickets with status = Resolved (filtered by Created Date).
+	measure 'Resolved Tickets' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[status] = "Resolved"
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870102
+
+	/// Tickets resolved in the selected period using the inactive Resolved Date relationship.
+	measure 'Resolved Tickets (By Resolved Date)' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[status] = "Resolved",
+				USERELATIONSHIP('FactTickets'[resolved_date_key], 'DimDate'[date_key])
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870103
+
+	/// Critical P1 tickets (includes MOD-MDC-01 elevations).
+	measure 'P1 Tickets' =
+			CALCULATE(
+				[Total Tickets],
+				'DimPriority'[priority_id] = "P1"
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870104
+
+	/// Tickets involving a Medically Dependent Consumer (Part 11A inspired flag).
+	measure 'MDC Tickets' =
+			CALCULATE(
+				[Total Tickets],
+				'FactTickets'[is_mdc] = 1
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870105
+
+	/// Tickets elevated to P1 Critical (no pause) by the MOD-MDC-01 safety override.
+	measure 'MOD-MDC-01 Overrides' =
+			CALCULATE(
+				[Total Tickets],
+				'FactTickets'[modifier_applied] = "MOD-MDC-01"
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870106
+
+	/// Tickets elevated to P2 High by the MOD-DISC-02 disconnection-risk modifier.
+	measure 'MOD-DISC-02 Overrides' =
+			CALCULATE(
+				[Total Tickets],
+				'FactTickets'[modifier_applied] = "MOD-DISC-02"
+			)
+		formatString: #,##0
+		displayFolder: 01 Volume & Priority
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870107
+
+	/// Resolved tickets completed within their net SLA resolution target.
+	measure 'SLA Met Tickets' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[status] = "Resolved",
+				'FactTickets'[sla_met] = 1
+			)
+		formatString: #,##0
+		displayFolder: 02 SLA Performance
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870201
+
+	/// Tickets whose effective elapsed time exceeded the resolution SLA target.
+	measure 'SLA Breaches' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[sla_breached] = 1
+			)
+		formatString: #,##0
+		displayFolder: 02 SLA Performance
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870202
+
+	/// Share of resolved tickets meeting their SLA target.
+	measure 'SLA Attainment %' = DIVIDE([SLA Met Tickets], [Resolved Tickets])
+		formatString: 0.0%
+		displayFolder: 02 SLA Performance
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870203
+
+	/// Share of all tickets (open or resolved) that breached their SLA target.
+	measure 'SLA Breach Rate %' = DIVIDE([SLA Breaches], [Total Tickets])
+		formatString: 0.0%
+		displayFolder: 02 SLA Performance
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870204
+
+	/// Average external wait pause time in hours (P2-P4 only; P1 never pauses).
+	measure 'Avg Pause Hours' = DIVIDE(AVERAGE('FactTickets'[pause_minutes]), 60)
+		formatString: #,##0.0
+		displayFolder: 02 SLA Performance
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870205
+
+	/// Median net active time to resolve (excluding external pause) in hours.
+	measure 'Median TTR (Hours)' =
+			DIVIDE(
+				CALCULATE(
+					MEDIAN('FactTickets'[net_resolution_minutes]),
+					'FactTickets'[status] = "Resolved"
+				),
+				60
+			)
+		formatString: #,##0.0
+		displayFolder: 03 Resolution Speed
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870301
+
+	/// Mean net active time to resolve (excluding external pause) in hours.
+	measure 'Mean TTR (Hours)' =
+			DIVIDE(
+				CALCULATE(
+					AVERAGE('FactTickets'[net_resolution_minutes]),
+					'FactTickets'[status] = "Resolved"
+				),
+				60
+			)
+		formatString: #,##0.0
+		displayFolder: 03 Resolution Speed
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870302
+
+	/// Tickets escalated across tiers (L1->L2, L2->L3, or L1->L2->L3).
+	measure 'Escalated Tickets' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[was_escalated] = 1
+			)
+		formatString: #,##0
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870401
+
+	/// Percentage of tickets escalated to a higher support tier.
+	measure 'Escalation Rate %' = DIVIDE([Escalated Tickets], [Total Tickets])
+		formatString: 0.0%
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870402
+
+	/// Tickets ultimately handled by L3 Engineering.
+	measure 'L3 Escalations' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[final_tier] = "L3"
+			)
+		formatString: #,##0
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870403
+
+	/// Percentage of tickets requiring L3 Engineering involvement.
+	measure 'L3 Escalation Rate %' = DIVIDE([L3 Escalations], [Total Tickets])
+		formatString: 0.0%
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870404
+
+	/// Tickets reopened at least once after initial resolution.
+	measure 'Reopened Tickets' =
+			CALCULATE(
+				COUNTROWS('FactTickets'),
+				'FactTickets'[was_reopened] = 1
+			)
+		formatString: #,##0
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870405
+
+	/// Percentage of tickets reopened at least once.
+	measure 'Reopen Rate %' = DIVIDE([Reopened Tickets], [Total Tickets])
+		formatString: 0.0%
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870406
+
+	/// Semi-additive end-of-period open backlog: tickets created on or before period end and still unresolved at period end.
+	measure 'Backlog (Open EOP)' =
+			VAR MaxDateKey = MAX('DimDate'[date_key])
+			RETURN
+				CALCULATE(
+					COUNTROWS('FactTickets'),
+					REMOVEFILTERS('DimDate'),
+					'FactTickets'[created_date_key] <= MaxDateKey,
+					ISBLANK('FactTickets'[resolved_date_key]) || 'FactTickets'[resolved_date_key] > MaxDateKey
+				)
+		formatString: #,##0
+		displayFolder: 04 Escalation, Reopen & Backlog
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870407
+
+	column _placeholder
+		dataType: string
+		isHidden
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870999
+		summarizeBy: none
+		sourceColumn: _placeholder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [_placeholder = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

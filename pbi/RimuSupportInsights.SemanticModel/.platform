@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RimuSupportInsights"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f3c6a92-4b1e-4d5a-9c71-2a8e4f10b6d1"
+  }
+}

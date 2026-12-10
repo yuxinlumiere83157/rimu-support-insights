@@ -1,0 +1,303 @@
+table FactTickets
+	lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860001
+
+	column ticket_id
+		dataType: string
+		isKey
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860002
+		summarizeBy: none
+		sourceColumn: ticket_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column icp_number
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860003
+		summarizeBy: none
+		sourceColumn: icp_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860004
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column created_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860005
+		summarizeBy: none
+		sourceColumn: created_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn:ss
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860006
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolved_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860007
+		summarizeBy: none
+		sourceColumn: resolved_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860008
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_id
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860009
+		summarizeBy: none
+		sourceColumn: rule_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_priority
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860010
+		summarizeBy: none
+		sourceColumn: base_priority
+
+		annotation SummarizationSetBy = Automatic
+
+	column priority_id
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860011
+		summarizeBy: none
+		sourceColumn: priority_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column modifier_applied
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860012
+		summarizeBy: none
+		sourceColumn: modifier_applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_mdc
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860013
+		summarizeBy: none
+		sourceColumn: is_mdc
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_disconnection_risk
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860014
+		summarizeBy: none
+		sourceColumn: is_disconnection_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column initial_tier
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860015
+		summarizeBy: none
+		sourceColumn: initial_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column final_tier
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860016
+		summarizeBy: none
+		sourceColumn: final_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column escalation_path
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860017
+		summarizeBy: none
+		sourceColumn: escalation_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column was_escalated
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860018
+		summarizeBy: none
+		sourceColumn: was_escalated
+
+		annotation SummarizationSetBy = Automatic
+
+	column assignment_group_id
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860019
+		summarizeBy: none
+		sourceColumn: assignment_group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_target_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860020
+		summarizeBy: none
+		sourceColumn: sla_target_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_duration_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860021
+		summarizeBy: none
+		sourceColumn: gross_duration_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column pause_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860022
+		summarizeBy: none
+		sourceColumn: pause_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_resolution_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860023
+		summarizeBy: none
+		sourceColumn: net_resolution_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_elapsed_minutes
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860024
+		summarizeBy: none
+		sourceColumn: effective_elapsed_minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_status
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860025
+		summarizeBy: none
+		sourceColumn: sla_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_met
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860026
+		summarizeBy: none
+		sourceColumn: sla_met
+
+		annotation SummarizationSetBy = Automatic
+
+	column sla_breached
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860027
+		summarizeBy: none
+		sourceColumn: sla_breached
+
+		annotation SummarizationSetBy = Automatic
+
+	column reopen_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860028
+		summarizeBy: none
+		sourceColumn: reopen_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column was_reopened
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860029
+		summarizeBy: none
+		sourceColumn: was_reopened
+
+		annotation SummarizationSetBy = Automatic
+
+	column counterparty_code
+		dataType: string
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860030
+		summarizeBy: none
+		sourceColumn: counterparty_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_synthetic
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860031
+		summarizeBy: none
+		sourceColumn: is_synthetic
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactTickets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_tickets.csv"), [Delimiter=",", Columns=30, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {
+				        {"ticket_id", type text},
+				        {"icp_number", type text},
+				        {"created_at", type datetime},
+				        {"created_date_key", Int64.Type},
+				        {"resolved_at", type datetime},
+				        {"resolved_date_key", Int64.Type},
+				        {"status", type text},
+				        {"rule_id", type text},
+				        {"base_priority", type text},
+				        {"priority_id", type text},
+				        {"modifier_applied", type text},
+				        {"is_mdc", Int64.Type},
+				        {"is_disconnection_risk", Int64.Type},
+				        {"initial_tier", type text},
+				        {"final_tier", type text},
+				        {"escalation_path", type text},
+				        {"was_escalated", Int64.Type},
+				        {"assignment_group_id", type text},
+				        {"sla_target_minutes", Int64.Type},
+				        {"gross_duration_minutes", Int64.Type},
+				        {"pause_minutes", Int64.Type},
+				        {"net_resolution_minutes", Int64.Type},
+				        {"effective_elapsed_minutes", Int64.Type},
+				        {"sla_status", type text},
+				        {"sla_met", Int64.Type},
+				        {"sla_breached", Int64.Type},
+				        {"reopen_count", Int64.Type},
+				        {"was_reopened", Int64.Type},
+				        {"counterparty_code", type text},
+				        {"is_synthetic", Int64.Type}
+				    })
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

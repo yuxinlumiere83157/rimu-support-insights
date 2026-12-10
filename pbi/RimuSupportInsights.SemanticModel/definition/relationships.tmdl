@@ -1,0 +1,20 @@
+relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810001
+	fromColumn: FactTickets.created_date_key
+	toColumn: DimDate.date_key
+
+relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810002
+	isActive: false
+	fromColumn: FactTickets.resolved_date_key
+	toColumn: DimDate.date_key
+
+relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810003
+	fromColumn: FactTickets.priority_id
+	toColumn: DimPriority.priority_id
+
+relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810004
+	fromColumn: FactTickets.rule_id
+	toColumn: DimRule.rule_id
+
+relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810005
+	fromColumn: FactTickets.assignment_group_id
+	toColumn: DimGroup.group_id
