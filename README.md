@@ -20,23 +20,27 @@ Companion portfolio repositories for Rimu Energy (`ZRMU`):
 
 ## Report Pages
 
-All four pages share consistent **Month**, **Priority**, and **Support Group** slicers on a `1280×720` canvas styled with [`RimuEnergyTheme.json`](pbi/RimuSupportInsights.Report/StaticResources/RegisteredResources/RimuEnergyTheme.json).
+All four pages share consistent **Month**, **Priority**, and **Support Group** slicers on a `1280×720` canvas styled with [`RimuEnergyTheme.json`](pbi/RimuSupportInsights.Report/StaticResources/RegisteredResources/RimuEnergyTheme.json). Full 4-page PDF export: [`docs/report.pdf`](docs/report.pdf).
 
-*(Export screenshots from Power BI Desktop into `docs/screenshots/` using the filenames below after your first local refresh.)*
+### 1. Operations Overview
+*How are intake, resolved volume, P1s, MDC volume, and tier load trending across FY26?*
 
-| Page | Manager Question Answered | Screenshot Slot |
-| :--- | :--- | :--- |
-| **1. Operations Overview** | How are intake, resolved volume, P1s, MDC volume, and tier load trending across FY26? | `docs/screenshots/01-operations-overview.png` |
-| **2. SLA Performance** | Where are net resolution SLAs breaching, how skewed is Mean vs Median TTR, and how much time is spent paused on external parties? | `docs/screenshots/02-sla-performance.png` |
-| **3. Escalation & Backlog** | Is end-of-month WIP backlog growing, how often do tickets escalate L1→L2→L3 or reopen, and how many `MOD-MDC-01` / `MOD-DISC-02` overrides fired? | `docs/screenshots/03-escalation-backlog.png` |
-| **4. Root Cause by Rule** | Which SwitchDesk rules (`RULE-001`..`RULE-999`) drive the most volume, breaches, L3 engineering demand, and linked KB usage? | `docs/screenshots/04-root-cause-by-rule.png` |
-
-<!-- Uncomment after exporting PNGs from Power BI Desktop:
 ![Operations Overview](docs/screenshots/01-operations-overview.png)
+
+### 2. SLA Performance
+*Where are net resolution SLAs breaching, how skewed is Mean vs Median TTR, and how much time is spent paused on external parties?*
+
 ![SLA Performance](docs/screenshots/02-sla-performance.png)
+
+### 3. Escalation & Backlog
+*Is end-of-month WIP backlog growing, how often do tickets escalate L1→L2→L3 or reopen, and how many `MOD-MDC-01` / `MOD-DISC-02` overrides fired?*
+
 ![Escalation & Backlog](docs/screenshots/03-escalation-backlog.png)
+
+### 4. Root Cause by Rule
+*Which SwitchDesk rules (`RULE-001`..`RULE-999`) drive the most volume, breaches, L3 engineering demand, and linked KB usage?*
+
 ![Root Cause by Rule](docs/screenshots/04-root-cause-by-rule.png)
--->
 
 ---
 
@@ -143,3 +147,7 @@ python -m generator.validate_data --data-dir data
 2. Go to **Home → Transform data → Edit parameters**, set **`DataFolder`** to the absolute path of this repository's `data` folder (for example `C:\repos\rimu-support-insights\data`), and click **OK**.
 3. Click **Refresh** to load all 5 CSV tables (`2,460` synthetic FY26 tickets across `365` days).
 4. Inspect all four report pages, verify visual formatting, and export screenshots (`File → Export → Export to PDF` or per-page PNGs into `docs/screenshots/`).
+
+---
+
+*Developed with AI-assisted tooling. All data generation, modelling and report design were reviewed and verified by the author.*
