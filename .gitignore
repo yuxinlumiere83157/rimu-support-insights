@@ -1,0 +1,20 @@
+# Power BI Project (PBIP) local/user files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+.coverage
+htmlcov/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
