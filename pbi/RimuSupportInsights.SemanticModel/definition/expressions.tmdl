@@ -3,3 +3,4 @@ expression DataFolder = "C:\repos\rimu-support-insights\data" meta [IsParameterQ
 	lineageTag: 9a4f1b20-7c1d-4e33-a882-1104c5e9a001
 
 	annotation PBI_ResultType = Text
+

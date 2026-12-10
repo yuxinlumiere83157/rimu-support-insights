@@ -11,6 +11,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DataFolder","DimDate","DimPriority","DimRule","DimGroup","FactTickets","_Measures"]
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table DimDate
 ref table DimPriority
 ref table DimRule
@@ -19,3 +21,4 @@ ref table FactTickets
 ref table _Measures
 
 ref cultureInfo en-US
+

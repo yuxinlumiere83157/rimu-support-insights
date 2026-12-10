@@ -18,3 +18,4 @@ relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810004
 relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810005
 	fromColumn: FactTickets.assignment_group_id
 	toColumn: DimGroup.group_id
+
