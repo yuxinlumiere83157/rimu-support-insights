@@ -3,10 +3,10 @@
   "name": "sla_ttr_by_priority",
   "position": {
     "x": 16,
-    "y": 448,
+    "y": 444,
     "z": 3000,
     "width": 480,
-    "height": 256,
+    "height": 262,
     "tabOrder": 420
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimPriority"
                     }
                   },
-                  "Property": "priority_label"
+                  "Property": "Priority"
                 }
               },
-              "queryRef": "DimPriority.priority_label",
+              "queryRef": "DimPriority.Priority",
               "active": true
             }
           ]
@@ -85,6 +85,34 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

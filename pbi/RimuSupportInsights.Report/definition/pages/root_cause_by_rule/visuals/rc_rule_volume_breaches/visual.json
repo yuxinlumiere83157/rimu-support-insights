@@ -3,14 +3,14 @@
   "name": "rc_rule_volume_breaches",
   "position": {
     "x": 16,
-    "y": 184,
+    "y": 182,
     "z": 3000,
     "width": 1248,
-    "height": 232,
+    "height": 222,
     "tabOrder": 400
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,10 +23,10 @@
                       "Entity": "DimRule"
                     }
                   },
-                  "Property": "rule_id"
+                  "Property": "Rule ID"
                 }
               },
-              "queryRef": "DimRule.rule_id",
+              "queryRef": "DimRule.Rule ID",
               "active": true
             }
           ]
@@ -102,6 +102,34 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

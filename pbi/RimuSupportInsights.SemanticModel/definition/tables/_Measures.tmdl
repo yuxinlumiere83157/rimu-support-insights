@@ -30,9 +30,15 @@ table _Measures
 
 	/// Critical P1 tickets (includes MOD-MDC-01 elevations).
 	measure 'P1 Tickets' =
-			CALCULATE(
-				[Total Tickets],
-				'DimPriority'[priority_id] = "P1"
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						[Total Tickets],
+						'DimPriority'[priority_id] = "P1"
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 01 Volume & Priority
@@ -40,9 +46,15 @@ table _Measures
 
 	/// Tickets involving a Medically Dependent Consumer (Part 11A inspired flag).
 	measure 'MDC Tickets' =
-			CALCULATE(
-				[Total Tickets],
-				'FactTickets'[is_mdc] = 1
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						[Total Tickets],
+						'FactTickets'[is_mdc] = 1
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 01 Volume & Priority
@@ -50,9 +62,15 @@ table _Measures
 
 	/// Tickets elevated to P1 Critical (no pause) by the MOD-MDC-01 safety override.
 	measure 'MOD-MDC-01 Overrides' =
-			CALCULATE(
-				[Total Tickets],
-				'FactTickets'[modifier_applied] = "MOD-MDC-01"
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						[Total Tickets],
+						'FactTickets'[Safety Modifier] = "MOD-MDC-01"
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 01 Volume & Priority
@@ -60,9 +78,15 @@ table _Measures
 
 	/// Tickets elevated to P2 High by the MOD-DISC-02 disconnection-risk modifier.
 	measure 'MOD-DISC-02 Overrides' =
-			CALCULATE(
-				[Total Tickets],
-				'FactTickets'[modifier_applied] = "MOD-DISC-02"
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						[Total Tickets],
+						'FactTickets'[Safety Modifier] = "MOD-DISC-02"
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 01 Volume & Priority
@@ -81,9 +105,15 @@ table _Measures
 
 	/// Tickets whose effective elapsed time exceeded the resolution SLA target.
 	measure 'SLA Breaches' =
-			CALCULATE(
-				COUNTROWS('FactTickets'),
-				'FactTickets'[sla_breached] = 1
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						COUNTROWS('FactTickets'),
+						'FactTickets'[sla_breached] = 1
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 02 SLA Performance
@@ -135,48 +165,78 @@ table _Measures
 
 	/// Tickets escalated across tiers (L1->L2, L2->L3, or L1->L2->L3).
 	measure 'Escalated Tickets' =
-			CALCULATE(
-				COUNTROWS('FactTickets'),
-				'FactTickets'[was_escalated] = 1
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						COUNTROWS('FactTickets'),
+						'FactTickets'[was_escalated] = 1
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 04 Escalation, Reopen & Backlog
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870401
 
 	/// Percentage of tickets escalated to a higher support tier.
-	measure 'Escalation Rate %' = DIVIDE([Escalated Tickets], [Total Tickets])
+	measure 'Escalation Rate %' =
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(DIVIDE([Escalated Tickets], [Total Tickets]), 0)
+			)
 		formatString: 0.0%
 		displayFolder: 04 Escalation, Reopen & Backlog
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870402
 
 	/// Tickets ultimately handled by L3 Engineering.
 	measure 'L3 Escalations' =
-			CALCULATE(
-				COUNTROWS('FactTickets'),
-				'FactTickets'[final_tier] = "L3"
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						COUNTROWS('FactTickets'),
+						'FactTickets'[final_tier] = "L3"
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 04 Escalation, Reopen & Backlog
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870403
 
 	/// Percentage of tickets requiring L3 Engineering involvement.
-	measure 'L3 Escalation Rate %' = DIVIDE([L3 Escalations], [Total Tickets])
+	measure 'L3 Escalation Rate %' =
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(DIVIDE([L3 Escalations], [Total Tickets]), 0)
+			)
 		formatString: 0.0%
 		displayFolder: 04 Escalation, Reopen & Backlog
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870404
 
 	/// Tickets reopened at least once after initial resolution.
 	measure 'Reopened Tickets' =
-			CALCULATE(
-				COUNTROWS('FactTickets'),
-				'FactTickets'[was_reopened] = 1
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(
+					CALCULATE(
+						COUNTROWS('FactTickets'),
+						'FactTickets'[was_reopened] = 1
+					),
+					0
+				)
 			)
 		formatString: #,##0
 		displayFolder: 04 Escalation, Reopen & Backlog
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870405
 
 	/// Percentage of tickets reopened at least once.
-	measure 'Reopen Rate %' = DIVIDE([Reopened Tickets], [Total Tickets])
+	measure 'Reopen Rate %' =
+			IF(
+				NOT ISBLANK([Total Tickets]),
+				COALESCE(DIVIDE([Reopened Tickets], [Total Tickets]), 0)
+			)
 		formatString: 0.0%
 		displayFolder: 04 Escalation, Reopen & Backlog
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a870406

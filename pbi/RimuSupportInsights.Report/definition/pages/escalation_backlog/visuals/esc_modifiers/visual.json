@@ -3,10 +3,10 @@
   "name": "esc_modifiers",
   "position": {
     "x": 16,
-    "y": 448,
+    "y": 444,
     "z": 3000,
     "width": 420,
-    "height": 256,
+    "height": 262,
     "tabOrder": 420
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "FactTickets"
                     }
                   },
-                  "Property": "modifier_applied"
+                  "Property": "Safety Modifier"
                 }
               },
-              "queryRef": "FactTickets.modifier_applied",
+              "queryRef": "FactTickets.Safety Modifier",
               "active": true
             }
           ]
@@ -81,7 +81,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Safety Modifiers Applied (MOD-MDC-01 / MOD-DISC-02)'"
+                  "Value": "'Safety Modifiers Applied (Excl. None)'"
                 }
               }
             }
@@ -89,6 +89,83 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "exclude_none_modifier",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactTickets"
+              }
+            },
+            "Property": "Safety Modifier"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "FactTickets",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "f"
+                              }
+                            },
+                            "Property": "Safety Modifier"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'NONE'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

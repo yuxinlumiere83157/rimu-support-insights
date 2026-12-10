@@ -3,10 +3,10 @@
   "name": "esc_group_table",
   "position": {
     "x": 448,
-    "y": 448,
+    "y": 444,
     "z": 3000,
     "width": 816,
-    "height": 256,
+    "height": 262,
     "tabOrder": 430
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimGroup"
                     }
                   },
-                  "Property": "group_name"
+                  "Property": "Support Group"
                 }
               },
-              "queryRef": "DimGroup.group_name"
+              "queryRef": "DimGroup.Support Group"
             },
             {
               "field": {
@@ -36,10 +36,10 @@
                       "Entity": "DimGroup"
                     }
                   },
-                  "Property": "support_tier"
+                  "Property": "Support Tier"
                 }
               },
-              "queryRef": "DimGroup.support_tier"
+              "queryRef": "DimGroup.Support Tier"
             },
             {
               "field": {

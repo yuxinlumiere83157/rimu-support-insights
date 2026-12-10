@@ -1,7 +1,7 @@
 table DimRule
 	lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a840001
 
-	column rule_id
+	column 'Rule ID'
 		dataType: string
 		isKey
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a840002
@@ -20,7 +20,7 @@ table DimRule
 
 		annotation SummarizationSetBy = Automatic
 
-	column rule_name
+	column 'Rule Name'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a840004
 		summarizeBy: none
@@ -36,7 +36,7 @@ table DimRule
 
 		annotation SummarizationSetBy = Automatic
 
-	column category_label
+	column 'Exception Category'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a840006
 		summarizeBy: none
@@ -60,7 +60,7 @@ table DimRule
 
 		annotation SummarizationSetBy = Automatic
 
-	column primary_kb
+	column 'Primary KB'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a840009
 		summarizeBy: none

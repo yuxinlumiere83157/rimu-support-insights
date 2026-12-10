@@ -3,10 +3,10 @@
   "name": "esc_slicer_grp",
   "position": {
     "x": 1046,
-    "y": 12,
+    "y": 8,
     "z": 1100,
     "width": 218,
-    "height": 58,
+    "height": 72,
     "tabOrder": 220
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimGroup"
                     }
                   },
-                  "Property": "group_name"
+                  "Property": "Support Group"
                 }
               },
-              "queryRef": "DimGroup.group_name",
+              "queryRef": "DimGroup.Support Group",
               "active": true
             }
           ]

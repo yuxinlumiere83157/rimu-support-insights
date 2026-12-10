@@ -3,10 +3,10 @@
   "name": "sla_monthly_trend",
   "position": {
     "x": 16,
-    "y": 184,
+    "y": 182,
     "z": 3000,
     "width": 776,
-    "height": 252,
+    "height": 250,
     "tabOrder": 400
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "year_month"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "DimDate.year_month",
+              "queryRef": "DimDate.Month",
               "active": true
             }
           ]
@@ -66,6 +66,21 @@
           ]
         }
       }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

@@ -3,10 +3,10 @@
   "name": "ops_by_priority",
   "position": {
     "x": 804,
-    "y": 184,
+    "y": 182,
     "z": 3000,
     "width": 460,
-    "height": 252,
+    "height": 250,
     "tabOrder": 410
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimPriority"
                     }
                   },
-                  "Property": "priority_label"
+                  "Property": "Priority"
                 }
               },
-              "queryRef": "DimPriority.priority_label",
+              "queryRef": "DimPriority.Priority",
               "active": true
             }
           ]
@@ -72,6 +72,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -11,7 +11,7 @@ table DimPriority
 
 		annotation SummarizationSetBy = Automatic
 
-	column priority_label
+	column Priority
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a830003
 		summarizeBy: none

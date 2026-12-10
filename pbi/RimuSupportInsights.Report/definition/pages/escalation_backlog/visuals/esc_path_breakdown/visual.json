@@ -3,10 +3,10 @@
   "name": "esc_path_breakdown",
   "position": {
     "x": 804,
-    "y": 184,
+    "y": 182,
     "z": 3000,
     "width": 460,
-    "height": 252,
+    "height": 250,
     "tabOrder": 410
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "FactTickets"
                     }
                   },
-                  "Property": "escalation_path"
+                  "Property": "Escalation Path"
                 }
               },
-              "queryRef": "FactTickets.escalation_path",
+              "queryRef": "FactTickets.Escalation Path",
               "active": true
             }
           ]
@@ -89,6 +89,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

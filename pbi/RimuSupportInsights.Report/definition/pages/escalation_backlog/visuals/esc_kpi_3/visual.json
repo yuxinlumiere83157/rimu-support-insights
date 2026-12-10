@@ -3,10 +3,10 @@
   "name": "esc_kpi_3",
   "position": {
     "x": 520,
-    "y": 84,
+    "y": 88,
     "z": 2000,
     "width": 240,
-    "height": 86,
+    "height": 82,
     "tabOrder": 320
   },
   "visual": {

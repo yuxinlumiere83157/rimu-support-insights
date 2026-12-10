@@ -3,10 +3,10 @@
   "name": "rc_rule_matrix",
   "position": {
     "x": 16,
-    "y": 428,
+    "y": 414,
     "z": 3000,
     "width": 1248,
-    "height": 276,
+    "height": 294,
     "tabOrder": 410
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimRule"
                     }
                   },
-                  "Property": "rule_id"
+                  "Property": "Rule ID"
                 }
               },
-              "queryRef": "DimRule.rule_id"
+              "queryRef": "DimRule.Rule ID"
             },
             {
               "field": {
@@ -36,10 +36,10 @@
                       "Entity": "DimRule"
                     }
                   },
-                  "Property": "rule_name"
+                  "Property": "Rule Name"
                 }
               },
-              "queryRef": "DimRule.rule_name"
+              "queryRef": "DimRule.Rule Name"
             },
             {
               "field": {
@@ -49,10 +49,10 @@
                       "Entity": "DimRule"
                     }
                   },
-                  "Property": "category_label"
+                  "Property": "Exception Category"
                 }
               },
-              "queryRef": "DimRule.category_label"
+              "queryRef": "DimRule.Exception Category"
             },
             {
               "field": {
@@ -62,10 +62,10 @@
                       "Entity": "DimRule"
                     }
                   },
-                  "Property": "primary_kb"
+                  "Property": "Primary KB"
                 }
               },
-              "queryRef": "DimRule.primary_kb"
+              "queryRef": "DimRule.Primary KB"
             },
             {
               "field": {

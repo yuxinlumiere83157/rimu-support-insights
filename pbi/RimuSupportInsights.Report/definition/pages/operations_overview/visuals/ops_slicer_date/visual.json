@@ -3,10 +3,10 @@
   "name": "ops_slicer_date",
   "position": {
     "x": 652,
-    "y": 12,
+    "y": 8,
     "z": 1100,
     "width": 185,
-    "height": 58,
+    "height": 72,
     "tabOrder": 200
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimDate"
                     }
                   },
-                  "Property": "year_month"
+                  "Property": "Month"
                 }
               },
-              "queryRef": "DimDate.year_month",
+              "queryRef": "DimDate.Month",
               "active": true
             }
           ]

@@ -13,7 +13,7 @@ relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810003
 
 relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810004
 	fromColumn: FactTickets.rule_id
-	toColumn: DimRule.rule_id
+	toColumn: DimRule.'Rule ID'
 
 relationship 10a4e8c1-52b0-4d91-9e01-7c2f3a810005
 	fromColumn: FactTickets.assignment_group_id

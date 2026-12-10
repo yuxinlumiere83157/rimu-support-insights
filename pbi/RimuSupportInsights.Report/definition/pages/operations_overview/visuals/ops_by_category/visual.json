@@ -3,10 +3,10 @@
   "name": "ops_by_category",
   "position": {
     "x": 16,
-    "y": 448,
+    "y": 444,
     "z": 3000,
     "width": 776,
-    "height": 256,
+    "height": 262,
     "tabOrder": 420
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimRule"
                     }
                   },
-                  "Property": "category_label"
+                  "Property": "Exception Category"
                 }
               },
-              "queryRef": "DimRule.category_label",
+              "queryRef": "DimRule.Exception Category",
               "active": true
             }
           ]
@@ -89,6 +89,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

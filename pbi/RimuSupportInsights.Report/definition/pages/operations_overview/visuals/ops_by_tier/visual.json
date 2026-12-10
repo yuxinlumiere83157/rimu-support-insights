@@ -3,10 +3,10 @@
   "name": "ops_by_tier",
   "position": {
     "x": 804,
-    "y": 448,
+    "y": 444,
     "z": 3000,
     "width": 460,
-    "height": 256,
+    "height": 262,
     "tabOrder": 430
   },
   "visual": {
@@ -23,10 +23,10 @@
                       "Entity": "DimGroup"
                     }
                   },
-                  "Property": "support_tier"
+                  "Property": "Support Tier"
                 }
               },
-              "queryRef": "DimGroup.support_tier",
+              "queryRef": "DimGroup.Support Tier",
               "active": true
             }
           ]
@@ -72,6 +72,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

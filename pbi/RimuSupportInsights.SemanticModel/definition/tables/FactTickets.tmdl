@@ -86,7 +86,7 @@ table FactTickets
 
 		annotation SummarizationSetBy = Automatic
 
-	column modifier_applied
+	column 'Safety Modifier'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860012
 		summarizeBy: none
@@ -128,7 +128,7 @@ table FactTickets
 
 		annotation SummarizationSetBy = Automatic
 
-	column escalation_path
+	column 'Escalation Path'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a860017
 		summarizeBy: none

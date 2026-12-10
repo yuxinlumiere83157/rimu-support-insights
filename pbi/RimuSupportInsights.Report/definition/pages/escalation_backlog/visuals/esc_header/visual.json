@@ -3,10 +3,10 @@
   "name": "esc_header",
   "position": {
     "x": 16,
-    "y": 12,
+    "y": 10,
     "z": 1000,
     "width": 620,
-    "height": 58,
+    "height": 68,
     "tabOrder": 100
   },
   "visual": {

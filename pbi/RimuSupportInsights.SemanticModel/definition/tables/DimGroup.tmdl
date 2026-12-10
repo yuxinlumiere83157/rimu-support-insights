@@ -10,7 +10,7 @@ table DimGroup
 
 		annotation SummarizationSetBy = Automatic
 
-	column group_name
+	column 'Support Group'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a850003
 		summarizeBy: none
@@ -18,7 +18,7 @@ table DimGroup
 
 		annotation SummarizationSetBy = Automatic
 
-	column support_tier
+	column 'Support Tier'
 		dataType: string
 		lineageTag: 20a4e8c1-52b0-4d91-9e01-7c2f3a850004
 		summarizeBy: none
