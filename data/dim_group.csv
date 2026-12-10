@@ -1,0 +1,13 @@
+group_id,group_name,support_tier,tier_rank,domain_focus
+GRP-L1-DESK,L1 Customer Service Desk,L1,1,Portal & General
+GRP-L1-CARE,L1 Customer Care (Access & Self-Read),L1,1,Meter Access
+GRP-L2-SW,L2 Registry & Switching Operations,L2,2,ICP Switching
+GRP-L2-BILL,L2 Billing Exceptions & Revenue Assurance,L2,2,Billing & Rating
+GRP-L2-MTR,L2 Metering & Data Operations,L2,2,AMI / HHR Reads
+GRP-L2-PAY,L2 Payments & Account Reconciliation,L2,2,Payments & Dunning
+GRP-L2-IMP,L2 Implementation & Tariff Configuration,L2,2,Solar & Tariffs
+GRP-L2-DIG,L2 Application Support (Digital & CRM),L2,2,Portal Sync
+GRP-L3-INT,L3 Integration Engineering (Registry Gateway),L3,3,Registry SFTP
+GRP-L3-BILL,L3 Billing & Rating Engine Engineering,L3,3,Rating Engine
+GRP-L3-PAY,L3 Payments & Gateway Engineering,L3,3,Bank Parser
+GRP-L3-DIG,L3 Digital Platform & Identity Engineering,L3,3,SSO & Identity

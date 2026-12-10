@@ -1,0 +1,12 @@
+rule_id,rule_order,rule_name,category,category_label,default_priority,default_tier,primary_kb
+RULE-001,10,Registry SFTP Batch Failure / Rejected Switch File,REGISTRY_INTEGRATION,Registry Integration,P2,L3,KB-102
+RULE-002,20,ICP Switch Stuck Past Schedule 11.3 Window,ICP_SWITCHING,ICP Switching,P3,L2,KB-101
+RULE-003,30,Post-Switch Read Dispute (RR / AC),ICP_SWITCHING,ICP Switching,P3,L2,KB-103
+RULE-004,40,"Billing Anomaly - Rollover, Multiplier or Spike",BILLING_RATING,Billing & Rating,P2,L2,KB-105
+RULE-005,50,Billing Anomaly - Duplicate Charge / Overlapping Period,BILLING_RATING,Billing & Rating,P3,L2,KB-105
+RULE-006,60,Missing AMI / HHR Interval Reads (MEP Comms Fault),METERING_READS,Metering & Reads,P3,L2,KB-104
+RULE-007,70,Stale Estimated Reads - Legacy NHH Physical Access,METERING_READS,Metering & Reads,P4,L1,KB-104
+RULE-008,80,Solar / Distributed Generation Export Tariff Unmapped,SOLAR_DG_TARIFF,Solar & DG Tariff,P3,L2,KB-106
+RULE-009,90,Direct Debit / Payment Allocation Failure,PAYMENTS_RECONCILIATION,Payments & Reconciliation,P3,L2,KB-105
+RULE-010,100,Customer Portal Auth / ICP Unlinked / SSO,CUSTOMER_PORTAL,Customer Portal,P4,L1,KB-106
+RULE-999,999,Unclassified Fallback - Manual L2 Investigation,UNCLASSIFIED,Unclassified / Manual Triage,P3,L2,KB-101

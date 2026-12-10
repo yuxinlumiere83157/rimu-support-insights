@@ -1,0 +1,5 @@
+priority_id,priority_label,priority_rank,first_response_minutes,resolution_target_minutes,resolution_target_hours,can_pause
+P1,P1 - Critical,1,60,240,4.0,0
+P2,P2 - High,2,120,480,8.0,1
+P3,P3 - Medium,3,240,1440,24.0,1
+P4,P4 - Low,4,480,4320,72.0,1
