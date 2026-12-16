@@ -146,7 +146,7 @@ python -m generator.validate_data --data-dir data
 1. Open **`pbi/RimuSupportInsights.pbip`** in **Power BI Desktop** (latest GA release supporting PBIP/TMDL/PBIR).
 2. Go to **Home → Transform data → Edit parameters**, set **`DataFolder`** to the absolute path of this repository's `data` folder (for example `C:\repos\rimu-support-insights\data`), and click **OK**.
 3. Click **Refresh** to load all 5 CSV tables (`2,460` synthetic FY26 tickets across `365` days).
-4. Inspect all four report pages, verify visual formatting, and export screenshots (`File → Export → Export to PDF` or per-page PNGs into `docs/screenshots/`).
+4. Browse the four report pages. The committed PDF export and page screenshots are in `docs/`; to re-export, use `File → Export → Export to PDF`.
 
 ---
 
